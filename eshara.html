@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ESHARA - Voice</title>
+<style>
+body { text-align:center; font-family:Arial; background:#111; color:white; }
+h1 { color:yellow; font-size:50px; }
+button { width:90%; padding:15px; margin:5px; font-size:20px; background:#222; color:white; border:2px solid yellow; border-radius:10px; }
+button:active { background:yellow; color:black; }
+</style>
+</head>
+<body>
+<h1>E S H A R A</h1>
+<p>Your Hand Speaks For You - Click To Speak</p>
+
+<div id="buttons"></div>
+
+<script>
+let signs = [
+"How Are You",
+"Thank You",
+"I Am Hungry",
+"I Am Thirsty",
+"Help Me",
+"I Love You",
+"I Am Tired",
+"I Need A Doctor",
+"Where Is The Bathroom",
+"I Am Scared",
+"I Am Happy",
+"I Do Not Understand",
+"What Is Your Name",
+"My Name Is Amr",
+"Thanks God",
+"Lets Go",
+"Wait",
+"Sorry It Is Okay",
+"I Am Sorry",
+"Enough Done",
+"Congratulations",
+"It Is Hot",
+"I Want To Sleep",
+"Bye Bye"
+];
+
+let div = document.getElementById("buttons");
+signs.forEach((s, i) => {
+  let b = document.createElement("button");
+  b.innerText = (i+1) + " - " + s;
+  b.onclick = function() {
+    let msg = new SpeechSynthesisUtterance(s);
+    msg.lang = "en-US";
+    speechSynthesis.speak(msg);
+  };
+  div.appendChild(b);
+});
+</script>
+</body>
+</html>
